@@ -1,0 +1,92 @@
+/* Paleta UAM Virtual */
+:root {
+  --uam: #0997a6;          /* turquesa principal */
+  --uam-oscuro: #0e5a63;   /* títulos y botones fuertes */
+  --uam-claro: #e7f5f6;    /* fondos seleccionados */
+  --gris: #d9d9d9;         /* barra superior */
+  --gris-fondo: #f4f5f5;
+  --texto: #1f2d30;
+  --rojo: #c0392b;
+  --dorado: #d9a63a;
+  font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+  color: var(--texto);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--gris-fondo); }
+h1, h2, h3 { color: var(--uam-oscuro); margin: 0 0 .5rem; }
+
+.layout { display: flex; min-height: 100vh; }
+.sidebar { width: 250px; background: var(--uam); padding: 1.5rem 1rem; color: #fff; flex-shrink: 0; }
+.marca { display: flex; flex-direction: column; align-items: center; gap: .25rem; margin-bottom: 1.5rem; text-align: center; }
+.marca strong { font-size: 1.5rem; letter-spacing: 2px; }
+.marca small { opacity: .85; }
+.marca-logo { background: #fff; color: var(--uam); font-weight: 800; padding: .2rem .9rem; border-radius: 999px; font-size: 1.4rem; }
+.menu { background: #fff; border-radius: 8px; padding: .4rem; display: flex; flex-direction: column; }
+.menu button { background: none; border: 0; text-align: left; padding: .8rem; font-size: 1rem; border-radius: 6px; cursor: pointer; color: var(--texto); }
+.menu button:hover { background: var(--gris-fondo); }
+.menu button.activo { background: var(--uam-claro); color: var(--uam); font-weight: 600; }
+
+.contenido { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.topbar { background: var(--gris); padding: .8rem 1.5rem; display: flex; justify-content: flex-end; align-items: center; gap: 1rem; }
+.pagina { padding: 1.5rem 2rem; }
+.badge { background: var(--uam); color: #fff; padding: .1rem .5rem; border-radius: 4px; font-size: .75rem; margin-left: .3rem; }
+
+.btn, .btn-sec, .btn-peligro { border: 0; border-radius: 6px; padding: .55rem 1rem; cursor: pointer; font-weight: 600; font-size: .9rem; }
+.btn { background: var(--uam-oscuro); color: #fff; }
+.btn:hover:not(:disabled) { background: var(--uam); }
+.btn-sec { background: #fff; color: var(--uam-oscuro); border: 1px solid var(--uam); }
+.btn-peligro { background: #fff; color: var(--rojo); border: 1px solid var(--rojo); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.link { background: none; border: 0; color: var(--uam); cursor: pointer; margin-top: .5rem; }
+
+input, select { padding: .55rem .7rem; border: 1px solid var(--gris); border-radius: 6px; font: inherit; background: #fff; }
+input:focus, select:focus { outline: 2px solid var(--uam); border-color: transparent; }
+label { display: flex; flex-direction: column; gap: .3rem; font-size: .9rem; font-weight: 500; }
+label.check { flex-direction: row; align-items: center; }
+
+.encabezado { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.filtros { display: flex; gap: .8rem; flex-wrap: wrap; margin-bottom: 1rem; align-items: center; }
+.filtros input { flex: 1; min-width: 220px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+.card { background: #fff; border-radius: 10px; padding: 1.1rem; border-top: 4px solid var(--uam); box-shadow: 0 1px 3px rgba(0,0,0,.08); display: flex; flex-direction: column; gap: .3rem; }
+.card h3 { font-size: 1.05rem; }
+.chip { align-self: flex-start; background: var(--uam-claro); color: var(--uam-oscuro); font-size: .75rem; padding: .15rem .55rem; border-radius: 999px; font-weight: 600; }
+.autores { margin: 0; color: #555; }
+.meta { margin: 0; font-size: .8rem; color: #777; }
+.stock { margin: .3rem 0; font-weight: 600; font-size: .85rem; }
+.stock.ok { color: var(--uam); }
+.stock.agotado { color: var(--rojo); }
+.acciones { display: flex; gap: .5rem; margin-top: auto; padding-top: .5rem; }
+
+.panel { background: #fff; border-radius: 10px; padding: 1.2rem; margin-bottom: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .8rem; margin-bottom: 1rem; }
+.form-grid select[multiple] { min-height: 110px; }
+.dos-columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; }
+.fila-form { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .8rem; }
+.fila-form input { flex: 1; min-width: 120px; }
+.lista { list-style: none; padding: 0; margin: 0; }
+.lista li { display: flex; justify-content: space-between; align-items: center; padding: .55rem 0; border-bottom: 1px solid var(--gris-fondo); }
+
+.tabla { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.tabla th { background: var(--uam); color: #fff; text-align: left; padding: .7rem; font-weight: 600; }
+.tabla td { padding: .65rem .7rem; border-bottom: 1px solid var(--gris-fondo); }
+.estado-chip { padding: .15rem .5rem; border-radius: 4px; font-size: .75rem; font-weight: 700; }
+.estado-chip.activo { background: var(--uam-claro); color: var(--uam-oscuro); }
+.estado-chip.devuelto { background: var(--gris-fondo); color: #666; }
+.estado-chip.vencido { background: #fdecea; color: var(--rojo); }
+
+.paginacion { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1.2rem; }
+.estado { color: #666; }
+.alerta { padding: .7rem 1rem; border-radius: 6px; margin: .5rem 0; display: flex; gap: 1rem; align-items: center; cursor: default; }
+.alerta.error { background: #fdecea; color: var(--rojo); }
+.alerta.ok { background: var(--uam-claro); color: var(--uam-oscuro); }
+.alerta.info { background: var(--uam-claro); color: var(--uam-oscuro); cursor: pointer; }
+.err-campo { color: var(--rojo); font-size: .8rem; font-weight: 400; }
+
+.login-fondo { min-height: 100vh; display: grid; place-items: center; background: linear-gradient(135deg, var(--uam) 0%, var(--uam-oscuro) 100%); }
+.login-card { background: #fff; padding: 2rem; border-radius: 12px; width: min(380px, 92vw); display: flex; flex-direction: column; gap: .8rem; box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+.login-marca { display: flex; align-items: center; gap: .7rem; }
+.login-marca .marca-logo { background: var(--uam); color: #fff; }
+.login-marca h1 { margin: 0; }
+.sub { margin: 0; color: #666; }
+.filtros label.check input { flex: none; min-width: 0; }
