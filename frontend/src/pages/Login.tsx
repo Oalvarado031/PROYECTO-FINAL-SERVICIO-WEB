@@ -30,14 +30,14 @@ export default function Login({ onLogin }: { onLogin: (s: Sesion) => void }) {
       <form className="login-card" onSubmit={enviar}>
         <div className="login-marca"><span className="marca-logo">UAM</span><h1>Biblioteca</h1></div>
         <p className="sub">{modo === 'login' ? 'Inicie sesión para continuar' : 'Registro de lector'}</p>
-        <label>Usuario<input value={form.username} onChange={set('username')} autoFocus /></label>
+        <label>Usuario<input value={form.username} onChange={set('username')} autoComplete="username" autoFocus /></label>
         {campos?.username && <span className="err-campo">{campos.username}</span>}
-        <label>Contraseña<input type="password" value={form.password} onChange={set('password')} /></label>
+        <label>Contraseña<input type="password" value={form.password} onChange={set('password')} autoComplete={modo === 'login' ? 'current-password' : 'new-password'} /></label>
         {campos?.password && <span className="err-campo">{campos.password}</span>}
         {modo === 'registro' && <>
-          <label>Nombre completo<input value={form.nombreCompleto} onChange={set('nombreCompleto')} /></label>
+          <label>Nombre completo<input value={form.nombreCompleto} onChange={set('nombreCompleto')} autoComplete="name" /></label>
           {campos?.nombreCompleto && <span className="err-campo">{campos.nombreCompleto}</span>}
-          <label>Correo<input value={form.email} onChange={set('email')} /></label>
+          <label>Correo<input type="email" value={form.email} onChange={set('email')} autoComplete="email" /></label>
           {campos?.email && <span className="err-campo">{campos.email}</span>}
         </>}
         {activa.error && !campos && <p className="alerta error">{activa.error.message}</p>}
